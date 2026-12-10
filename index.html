@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشفى الحياة</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    updateDoc,
+    deleteDoc
+  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "ضع apiKey الأصلي من إعدادات Firebase",
+    authDomain: "al-hayat-hospital-aa88f.firebaseapp.com",
+    projectId: "al-hayat-hospital-aa88f",
+    storageBucket: "al-hayat-hospital-aa88f.firebasestorage.app",
+    messagingSenderId: "695548752489",
+    appId: "1:695548752489:web:e21c39a16cba6a0189a8f8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.hospitalFirebase = {
+    signIn: (email, password) =>
+      signInWithEmailAndPassword(auth, email, password),
+
+    signUp: (email, password) =>
+      createUserWithEmailAndPassword(auth, email, password),
+
+    logout: () => signOut(auth),
+
+    addRecord: (table, data) =>
+      addDoc(collection(db, table), data),
+
+    getRecords: async (table) => {
+      const result = await getDocs(collection(db, table));
+
+      return result.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+    },
+
+    updateRecord: (table, id, data) =>
+      updateDoc(doc(db, table, id), data),
+
+    deleteRecord: (table, id) =>
+      deleteDoc(doc(db, table, id))
+  };
+
+  console.log("Firebase connected successfully");
+</script>
+  <script defer src="main.dart.js"></script>
+
+</body>
+
+</html>
