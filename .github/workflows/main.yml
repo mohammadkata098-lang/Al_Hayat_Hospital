@@ -33,6 +33,11 @@ jobs:
       - name: Compile Dart
         run: dart compile js main.dart -o site/main.dart.js
 
+      - name: Verify JavaScript file
+        run: |
+          ls -lh site
+          test -s site/main.dart.js
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
