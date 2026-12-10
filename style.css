@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  background: #f2f6fb;
+  color: #1d2b45;
+}
+
+.hospital {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: #102b4e;
+  color: white;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+.sidebar h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.sidebar p {
+  color: #a9c4e2;
+  margin-bottom: 35px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-link {
+  border: none;
+  background: transparent;
+  color: #dce9f7;
+  padding: 15px;
+  text-align: right;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  background: #1c4775;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+}
+
+header {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #102b4e;
+  font-size: 26px;
+}
+
+header span {
+  color: #64809e;
+}
+
+#page-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  min-height: 350px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+#page-content h2 {
+  color: #147d9c;
+  margin-bottom: 15px;
+}
+
+#page-content p {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+@media (max-width: 750px) {
+  .hospital {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
