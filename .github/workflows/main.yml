@@ -30,7 +30,7 @@ jobs:
         run: dart pub get
 
       - name: Compile Dart
-        run: dart compile js lib/main.dart -o web/main.dart.js
+        run: dart compile js main.dart -o web/main.dart.js
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
