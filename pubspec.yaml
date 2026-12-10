@@ -1,0 +1,7 @@
+name: al_hayat_hospital
+description: Al Hayat Hospital Management System
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
