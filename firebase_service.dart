@@ -2,7 +2,7 @@ import 'dart:js_util' as js_util;
 import 'dart:html' as html;
 
 class FirebaseService {
-  dynamic get _firebase {ss
+  dynamic get _firebase {
     final value = js_util.getProperty(
       html.window,
       'hospitalFirebase',
